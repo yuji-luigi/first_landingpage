@@ -1,0 +1,146 @@
+/* Contact form in the footer: a light card, readable on the green footer. */
+.contact-form {
+  --ink: #1f3340;
+  --soft: #4f6673;
+  --line: #cfdde6;
+  --accent: #ff9f1c;
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 2rem));
+  margin: 1.5rem auto 2rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 50px -18px rgba(20, 60, 40, 0.45);
+  color: var(--ink);
+  text-align: left;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+.contact-form h3 {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 1.4rem;
+}
+.cf-intro {
+  margin: 0 0 1rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+.cf-langs {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.cf-langs button {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--soft);
+  cursor: pointer;
+}
+.cf-langs button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.cf-field {
+  display: block;
+  margin: 0 0 0.8rem;
+}
+.cf-field span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.cf-field input,
+.cf-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem; /* 16px+: no zoom on iOS */
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+.cf-field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+.cf-field input:focus,
+.cf-field textarea:focus {
+  outline: 3px solid rgba(255, 159, 28, 0.35);
+  border-color: var(--accent);
+}
+[aria-invalid="true"] {
+  border-color: #c0392b !important;
+}
+.cf-err {
+  display: block;
+  min-height: 1em;
+  color: #c0392b;
+  font-size: 0.8rem;
+}
+.cf-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.cf-check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.cf-check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.1rem;
+  flex: none;
+  accent-color: var(--ink);
+}
+.cf-check a {
+  color: inherit;
+  text-decoration: underline;
+}
+.cf-send {
+  display: block;
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #ffb43c, #ff9f1c);
+  color: #3a2200;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.cf-send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.cf-status {
+  min-height: 1.2em;
+  margin: 0.7rem 0 0;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.footer-legal {
+  margin: 0;
+  padding: 0 0 1.2rem;
+  font-size: 0.8rem;
+}
+.footer-legal a {
+  color: inherit;
+  opacity: 0.85;
+}

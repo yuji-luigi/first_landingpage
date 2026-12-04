@@ -1,0 +1,141 @@
+/* Night mode of the hero (html[data-theme="dark"], set by theme.js).
+   Same scene, same light position: the sun becomes the moon, so every cast
+   shadow keeps its direction, just softer and colder. */
+.stars { display: none; }
+.theme-btn .i-sun { display: none; }
+html[data-theme="dark"] .theme-btn .i-sun { display: block; }
+html[data-theme="dark"] .theme-btn .i-moon { display: none; }
+.navbar-links li.theme { display: flex; align-items: center; }
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.15rem;
+  border: 0; background: none; color: #fff; font: inherit; cursor: pointer;
+}
+.theme-btn svg { transition: transform 0.4s ease; }
+.theme-btn:hover svg { transform: rotate(-25deg); }
+
+html[data-theme="dark"] .top-boiler {
+  --sky-1: #0b1633;
+  --sky-2: #1b2b55;
+  --sky-3: #3b3f6b;
+  background: linear-gradient(175deg, var(--sky-1), var(--sky-2) 45%, var(--sky-3));
+}
+
+/* stars: a few tiled dot patterns, one layer twinkling */
+html[data-theme="dark"] .stars {
+  display: block;
+  position: absolute;
+  inset: -12% -12% 40% -12%;
+  background-image:
+    radial-gradient(1.4px 1.4px at 23px 41px, #fff, transparent),
+    radial-gradient(1px 1px at 97px 13px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 151px 88px, #fff, transparent),
+    radial-gradient(1px 1px at 61px 132px, #dfe8ff, transparent),
+    radial-gradient(1.6px 1.6px at 189px 157px, #fff, transparent);
+  background-size: 210px 180px;
+  -webkit-mask: linear-gradient(to bottom, #000 30%, transparent 100%);
+  mask: linear-gradient(to bottom, #000 30%, transparent 100%);
+  opacity: 0.85;
+}
+html[data-theme="dark"] .stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.8px 1.8px at 44px 71px, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 233px 29px, #fff6d8, transparent),
+    radial-gradient(1.5px 1.5px at 130px 190px, #fff, transparent);
+  background-size: 290px 230px;
+  animation: twinkle 3.2s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+
+/* the moon, where the sun was */
+html[data-theme="dark"] .sun-core {
+  width: 130px;
+  height: 130px;
+  background:
+    radial-gradient(circle at 30% 38%, rgba(150, 160, 185, 0.55) 0 9%, transparent 10%),
+    radial-gradient(circle at 58% 64%, rgba(150, 160, 185, 0.45) 0 7%, transparent 8%),
+    radial-gradient(circle at 63% 30%, rgba(150, 160, 185, 0.35) 0 5%, transparent 6%),
+    radial-gradient(circle at 40% 40%, #fbfbf2 0%, #e4e6dc 55%, #b9bfc9 100%);
+  box-shadow: 0 0 50px 14px rgba(200, 215, 255, 0.35);
+}
+html[data-theme="dark"] .sun-glow {
+  background: radial-gradient(closest-side, rgba(170, 190, 255, 0.28), rgba(170, 190, 255, 0) 70%);
+}
+html[data-theme="dark"] .sun-rays { display: none; }
+html[data-theme="dark"] .beams i {
+  background: linear-gradient(90deg, rgba(190, 205, 255, 0), rgba(190, 205, 255, 0.13) 50%, rgba(190, 205, 255, 0));
+}
+
+/* moonlit land */
+html[data-theme="dark"] .hill-back {
+  background: radial-gradient(70% 90% at 70% 10%, #4a5f82 0%, #34476a 55%, #273956 100%);
+}
+html[data-theme="dark"] .hill-far {
+  background: radial-gradient(80% 100% at 65% 5%, #3f6a63 0%, #2c5149 45%, #213d3a 100%);
+}
+html[data-theme="dark"] .hill-mid {
+  background: radial-gradient(80% 100% at 60% 0%, #3c6e4e 0%, #2a553b 45%, #1e432e 100%);
+}
+html[data-theme="dark"] .top-boiler .land {
+  background:
+    radial-gradient(120% 60% at 80% 0%, rgba(190, 205, 255, 0.12), transparent 60%),
+    linear-gradient(180deg, #2f5c3c 0%, #24492f 45%, #1a3824 100%);
+}
+html[data-theme="dark"] .ground-plane { opacity: 0.5; }
+html[data-theme="dark"] .tree::after {
+  background: radial-gradient(circle at 66% 28%, #6f9c78 0%, #36694a 38%, #1c4430 75%, #10291d 100%);
+}
+html[data-theme="dark"] .tree.near::after {
+  background: radial-gradient(circle at 66% 28%, #6a9a72 0%, #2f6143 36%, #183b29 72%, #0c2016 100%);
+}
+html[data-theme="dark"] .tree::before {
+  background: linear-gradient(90deg, #2b1d14, #4a3424 60%, #5d4330);
+}
+html[data-theme="dark"] .top-boiler .cloud-1 .circle {
+  background: radial-gradient(circle at 60% 25%, #aab6d3 0%, #7f8db0 45%, #56628a 100%);
+}
+html[data-theme="dark"] .leaf { filter: brightness(0.45) saturate(0.7); }
+
+/* the man: a little moonlight on his head */
+html[data-theme="dark"] .top-boiler .persons .head-1 {
+  background: radial-gradient(circle at 64% 30%, #b9c4dd 0%, #4a5068 28%, #14161f 60%, #000 100%);
+}
+
+/* shadows from the moon: same direction, colder and softer */
+html[data-theme="dark"] .cast-shadow .body,
+html[data-theme="dark"] .cast-shadow .arms::after,
+html[data-theme="dark"] .cast-shadow .bars,
+html[data-theme="dark"] .cast-shadow .cast-self::before,
+html[data-theme="dark"] .cast-shadow .cast-self::after {
+  background: #050d14 !important;
+}
+html[data-theme="dark"] .cast-shadow { opacity: 0.32; }
+
+/* fireflies instead of sun specks */
+html[data-theme="dark"] .specks span {
+  background: radial-gradient(circle, #fbffc4 0%, rgba(214, 255, 120, 0.8) 35%, rgba(214, 255, 120, 0) 70%);
+}
+
+/* the text on the scene stays readable */
+html[data-theme="dark"] .top-boiler .pullup-bar h5,
+html[data-theme="dark"] .top-boiler .pullup-bar-msg {
+  color: #e9eefc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] .stars::after { animation: none; }
+}
+
+/* the cloud's centre piece too, not only its round puffs */
+html[data-theme="dark"] .top-boiler .cloud-1 {
+  background: #7f8db0;
+}
+html[data-theme="dark"] .top-boiler .cloud-1 h1 {
+  color: #10172e;
+}
+/* animals in moonlight: darker and colder (on the drawing, not the moving box) */
+html[data-theme="dark"] .animal svg {
+  filter: brightness(0.55) saturate(0.6);
+}

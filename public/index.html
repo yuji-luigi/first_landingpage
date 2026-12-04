@@ -21,6 +21,19 @@
     />
     <link rel="stylesheet" href="styles/about.css" />
     <link rel="stylesheet" href="styles/index.css" />
+    <link rel="stylesheet" href="styles/scene.css" />
+    <link rel="stylesheet" href="styles/contact.css" />
+    <link rel="stylesheet" href="styles/time-capsule.css" />
+    <link rel="stylesheet" href="styles/night.css" />
+    <script>
+      // pick day/night before the first paint: saved choice, else the system setting
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem("hero-theme"); } catch {}
+        if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
   <body>
     <header class="text-light" id="frame" class="main-header">
@@ -49,13 +62,80 @@
             <li><a href="">Home</a></li>
             <li><a href="./about.html">About</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li class="theme">
+              <button type="button" class="theme-btn" aria-pressed="false" title="Night mode">
+                <svg class="i-moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+                <svg class="i-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+                <span class="tc-label">Night mode</span>
+              </button>
+            </li>
+            <li class="tc">
+              <button type="button" class="tc-btn" aria-expanded="false" aria-controls="time-capsule" title="Time capsule">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5.2l3.4 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tc-label">Time capsule</span>
+              </button>
+              <div class="tc-pop" id="time-capsule" role="dialog" aria-label="Time capsule" hidden>
+                <p class="tc-title">Time capsule</p>
+                <a class="tc-item" href="2021/">
+                  <span class="tc-year">2021</span>
+                  <span><b>Website, 2021 version</b><br /><small>The first site, plain HTML, CSS and JavaScript</small></span>
+                </a>
+              </div>
+            </li>
           </ul>
         </div>
       </nav>
     </header>
-    <div class="top-boiler">
+    <div class="top-boiler" data-scene>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <symbol id="leaf" viewBox="0 0 100 40">
+            <path d="M0 20C25-2 70-4 100 20 70 44 25 42 0 20Z" fill="currentColor" />
+            <path d="M0 20C25-2 70-4 100 20 70 16 30 16 0 20Z" fill="#fff" opacity=".14" />
+            <path d="M3 20C40 18 70 18 97 20" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" />
+          </symbol>
+          <radialGradient id="fur" cx="60%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#f3e3cf" />
+            <stop offset=".55" stop-color="#c9a582" />
+            <stop offset="1" stop-color="#8a6647" />
+          </radialGradient>
+          <radialGradient id="wing" cx="35%" cy="35%" r="75%">
+            <stop offset="0" stop-color="#fff3b0" />
+            <stop offset=".5" stop-color="#ffb43c" />
+            <stop offset="1" stop-color="#e8701a" />
+          </radialGradient>
+          <symbol id="bird" viewBox="0 0 40 20">
+            <path d="M2 12Q10 2 20 11Q30 2 38 12" fill="none" stroke="#2b3440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </symbol>
+          <symbol id="rabbit" viewBox="0 0 64 48">
+            <ellipse cx="44" cy="8" rx="4" ry="12" transform="rotate(-18 44 8)" fill="url(#fur)" />
+            <ellipse cx="50" cy="9" rx="3.6" ry="11" transform="rotate(12 50 9)" fill="url(#fur)" />
+            <ellipse cx="28" cy="32" rx="20" ry="14" fill="url(#fur)" />
+            <circle cx="47" cy="24" r="10" fill="url(#fur)" />
+            <circle cx="9" cy="29" r="5" fill="#fffaf2" />
+            <circle cx="51" cy="22" r="1.8" fill="#2a1d14" />
+            <circle cx="56.5" cy="26" r="1.4" fill="#d9777f" />
+            <ellipse cx="36" cy="44" rx="7" ry="3" fill="#b48d6a" />
+          </symbol>
+        </defs>
+      </svg>
+      <div class="scene">
+      <div class="layer layer-sky" data-depth="0.08" aria-hidden="true">
+        <div class="sky-backdrop"></div>
+        <div class="stars" aria-hidden="true"></div>
+        <div class="sun-tilt">
+          <div class="sun-rays"></div>
+        </div>
+        <div class="sun-glow"></div>
+        <div class="sun-core"></div>
+      </div>
+      <div class="layer layer-hills" data-depth="0.25" aria-hidden="true">
+        <span class="hill hill-back"></span>
+        <span class="hill hill-far"></span>
+        <span class="hill hill-mid"></span>
+      </div>
+      <div class="layer layer-clouds" data-depth="0.18">
       <div class="sky">
-        <span class="sun"> </span>
         <a href="./about.html">
           <div class="positioner-cloud-1">
             <div class="cloud-1">
@@ -90,12 +170,16 @@
           </div>
         </div>
       </div>
+      </div>
+      <div class="layer layer-land" data-depth="0.45">
       <div class="land">
+        <div class="ground-plane" aria-hidden="true"></div>
         <a href="./workout.html" class="workout-link">
           <div class="positioner-pullup-bar">
             <div class="bars pullup-bar">
               <h5 class="pullup-bar-msg">WorkOut??</h5>
               <!-- <h5>WORKOUT!!</h5> -->
+              <div class="pullup-swing">
               <div class="persons person-2">
                 <span class="body head-1"></span>
                 <span class="body body-1"></span>
@@ -106,6 +190,7 @@
                 <span class="body legs leg-r-1" data-leg-r-pullup></span>
                 <span class="body legs leg-l-1" data-leg-l-pullup></span>
               </div>
+              </div>
               <div class="bars bar-r"></div>
               <div class="bars bar-l"></div>
               <div class="bars bar-top"></div>
@@ -115,15 +200,27 @@
       </div>
       <div class="positioner-person-1">
         <div class="persons person-1">
-          <span class="body head-1"></span>
-          <span class="body body-1"></span>
+          <!-- .runner turns (mirror) and leans; the shadow engine copies it whole -->
+          <div class="runner">
+            <span class="body head-1"></span>
+            <span class="face" aria-hidden="true"><i></i><i></i></span>
+            <span class="body body-1"></span>
 
-          <span class="body arms arm-r-1" data-arm-r></span>
+            <span class="body arms arm-r-1" data-arm-r></span>
 
-          <span class="body arms arm-l-1" data-arm-l></span>
-          <span class="body legs leg-r-1" data-leg-r></span>
-          <span class="body legs leg-l-1" data-leg-l></span>
+            <span class="body arms arm-l-1" data-arm-l></span>
+            <span class="body legs leg-r-1" data-leg-r></span>
+            <span class="body legs leg-l-1" data-leg-l></span>
+          </div>
         </div>
+      </div>
+      </div>
+      <div class="layer layer-front" data-depth="0.75" aria-hidden="true"></div>
+      <div class="layer layer-light" data-depth="0.7" aria-hidden="true">
+        <div class="beams"><i></i><i></i><i></i></div>
+        <div class="specks"></div>
+      </div>
+      <div class="layer layer-leaves" data-depth="1.1" aria-hidden="true"></div>
       </div>
     </div>
 
@@ -131,14 +228,18 @@
       <section id="section1">
         <div class="contents-wrapper">
           <div class="content">
-            <h1>I AM CREATING WEB PRODUCT</h1>
-            <h1>WITH</h1>
-            <h1>NODE, REACT AND PASSION!!!</h1>
+            <h1>WEB DEV SINCE 2021.</h1>
+            <h1>TODAY AI TOOK ALL OF MY JOB!</h1>
           </div>
 
           <div class="content">
-            <h1>SUPER MOTIVATED</h1>
-            <h1>SELF TAUGHT DEVELOPER!!!</h1>
+            <h1>BUT DO NOT WORRY, I AM STILL BUILDING WITH PASSION.</h1>
+            <h1>OF COURSE WITH HELP OF AI!</h1>
+          </div>
+
+          <div class="content">
+            <h1>GOT A PROBLEM YOU NEED SOLVED?</h1>
+            <h1><a href="#contact" style="color: inherit; text-decoration: underline;">CONTACT ME</a>, WE CAN DISCUSS!!</h1>
           </div>
         </div>
       </section>
@@ -174,29 +275,45 @@
             </div>
 
             <div class="project-wrap">
-              <a
-                class="a-card-wrap scroll-container"
-                href="./workout.html"
-              >
-                <h4>WORKOUT WEBSITE</h4>
+              <div class="a-card-wrap scroll-container">
+                <h4>GOKU CLIENT</h4>
                 <div class="card js-scroll fade-in-delayed">
-                  <img src="../image/workout_yuji1.png" alt="" />
+                  <img src="../image/goku_client.png" alt="Goku Client: ER diagram of a sample database" loading="lazy" />
                 </div>
-              </a>
+              </div>
               <div class="description">
                 <p>
-                  My first project! Since I workout everyday, I wanted to make a
-                  workout website with javascript. And this is what I could have
-                  made.
+                  A native macOS database client for PostgreSQL, MySQL/MariaDB and MongoDB, clusters included. Query editor, table browsing with a visual filter builder, row editing, dump/restore/export, and ER diagrams reverse-engineered from the schema (inferred from the documents for MongoDB). Coding agents can query the saved connections through its <code>goku</code> CLI, with read-only or read &amp; write access set per connection.
                 </p>
                 <ul>
-                  <li>SinglePage Website</li>
-                  <li>Plain Javascript</li>
-                  <li>HTML</li>
-                  <li>CSS</li>
+                  <li>Swift 6</li>
+                  <li>SwiftUI</li>
+                  <li>macOS</li>
+                  <li>SSH tunnels &amp; TLS</li>
                 </ul>
               </div>
             </div>
+
+            <div class="project-wrap">
+              <div class="a-card-wrap scroll-container">
+                <h4>SAKABAR SESSIONS</h4>
+                <div class="card js-scroll fade-in">
+                  <img src="../image/sakabar_sessions.png" alt="Sakabar Sessions app icon" loading="lazy" style="object-position: center" />
+                </div>
+              </div>
+              <div class="description">
+                <p>
+                  Watch and answer your AI coding agents (Claude Code, Codex, Cursor…) from your phone or a browser: see every agent session, read its conversation and terminal, answer its questions with one tap and start new ones. A small gateway on the Mac streams the sessions over one WebSocket.
+                </p>
+                <ul>
+                  <li>Flutter (Android)</li>
+                  <li>Node + TypeScript (Hono)</li>
+                  <li>Svelte 5</li>
+                  <li>WebSocket</li>
+                </ul>
+              </div>
+            </div>
+
           </div>
         </article>
       </section>
@@ -206,6 +323,36 @@
       <h3>Contact Me!!</h3>
       <div id="contact" class="">
         <p>yujisato.usk.jpn@gmail.com</p>
+        <form class="contact-form" novalidate>
+          <div class="cf-langs" role="group" aria-label="Language">
+            <button type="button" data-lang="it">IT</button>
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="ja">JA</button>
+          </div>
+          <h3 data-t="title"></h3>
+          <p class="cf-intro" data-t="intro"></p>
+          <label class="cf-field"><span data-t="name"></span>
+            <input name="name" autocomplete="name" maxlength="100" required />
+            <small class="cf-err" data-for="name"></small></label>
+          <label class="cf-field"><span data-t="email"></span>
+            <input name="email" type="email" autocomplete="email" maxlength="254" required />
+            <small class="cf-err" data-for="email"></small></label>
+          <label class="cf-field"><span data-t="phone"></span>
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30" />
+            <small class="cf-err" data-for="phone"></small></label>
+          <label class="cf-field"><span data-t="message"></span>
+            <textarea name="message" rows="5" maxlength="3000" required></textarea>
+            <small class="cf-err" data-for="message"></small></label>
+          <!-- honeypot: hidden from people, bots fill it in -->
+          <label class="cf-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+          <label class="cf-check">
+            <input type="checkbox" name="privacy" required />
+            <span data-t="privacy"></span>
+          </label>
+          <small class="cf-err" data-for="privacy"></small>
+          <button class="cf-send" type="submit" data-t="send"></button>
+          <p class="cf-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
       <div class="flex">
         <ul>
@@ -221,9 +368,16 @@
           </li>
         </ul>
       </div>
+      <p class="footer-legal"><a href="privacy.html">Privacy · Informativa · プライバシー</a></p>
+      <p class="footer-legal">Hero scene inspired by the <a href="https://zustand-demo.pmnd.rs/" target="_blank" rel="noopener">Zustand demo</a> by Poimandres (pmnd.rs)</p>
     </footer>
     <script src="scripts/about.js"></script>
     <script src="scripts/index.js"></script>
+    <script src="scripts/shadow-engine.js"></script>
+    <script src="scripts/scene.js"></script>
+    <script src="scripts/contact.js"></script>
+    <script src="scripts/time-capsule.js"></script>
+    <script src="scripts/theme.js"></script>
     <!-- <script>
       const cursor = document.querySelector(".positioner-person-1");
 

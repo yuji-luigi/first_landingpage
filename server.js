@@ -1,24 +1,17 @@
 const express = require('express')
 const path = require('path')
-const app = express()
-const routes = require('./api/routes/index.js')
 require('dotenv').config()
+const { contactRouter, contactConfig } = require('./lib/contact')
 
+const app = express()
+app.disable('x-powered-by')
 
-
+// contact form API (+ the owner's private inbox page)
+app.use(contactRouter(contactConfig()))
 
 app.use(express.static(path.join(__dirname, 'public')))
 
 const PROD = 'production'
-const DEV = 'development'
-
-console.log(__dirname)
-
 const NODE_ENV = process.env.NODE_ENV
-
-// app.use('/', routes)
-
-
-
-const PORT = NODE_ENV === PROD ? process.env.PORT_PRODUCTION : process.env.PORT || 4444
-app.listen(PORT, () => console.log(`server is runnning http://localhost:${PORT}`))
+const PORT = NODE_ENV === PROD ? process.env.PORT_PRODUCTION || process.env.PORT : process.env.PORT || 4444
+app.listen(PORT, () => console.log(`server is running http://localhost:${PORT}`))

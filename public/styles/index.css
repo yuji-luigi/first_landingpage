@@ -554,3 +554,26 @@ h5 {
     font-size: 2rem;
   }
 }
+
+/* Portfolio: same-size picture column for every project */
+#section2 .project-wrap > .a-card-wrap {
+  flex: 0 0 240px;
+  width: 240px;
+  margin-left: 0;
+  text-decoration: none;
+  color: inherit;
+}
+#section2 .project-wrap .card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 0.3rem;
+}
+#section2 .project-wrap h4 {
+  font-weight: 900;
+}
+#section2 .project-wrap code {
+  font-size: 0.9em;
+}

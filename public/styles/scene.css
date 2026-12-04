@@ -1,0 +1,528 @@
+/* Parallax hero: flat layers at different depths that follow the pointer,
+   in the spirit of zustand-demo.pmnd.rs but plain CSS + a little JS.
+   scene.js moves each [data-depth] layer and tilts .scene. */
+
+.top-boiler {
+  --sky-1: #8fd3ff;
+  --sky-2: #cdeeff;
+  --sky-3: #fff1c9;
+  --sun: #ffd447;
+  --sun-deep: #ff9f1c;
+  overflow: hidden;
+  perspective: 1400px;
+  isolation: isolate;
+  background: linear-gradient(175deg, var(--sky-1), var(--sky-2) 45%, var(--sky-3));
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.layer a,
+.layer .pullup-bar {
+  pointer-events: auto;
+}
+
+/* --- sky and sun --------------------------------------------------------- */
+.sky-backdrop {
+  position: absolute;
+  inset: -12%;
+  background: linear-gradient(175deg, var(--sky-1) 0%, var(--sky-2) 42%, var(--sky-3) 70%);
+}
+
+.sun-core {
+  position: absolute;
+  left: var(--sun-x, 96%);
+  top: var(--sun-y, 4%);
+  width: 190px;
+  height: 190px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 60%, #fffbe6 0%, var(--sun) 45%, var(--sun-deep) 100%);
+  box-shadow: 0 0 60px 20px rgba(255, 212, 71, 0.55);
+}
+
+.sun-glow {
+  position: absolute;
+  left: var(--sun-x, 96%);
+  top: var(--sun-y, 4%);
+  width: 110%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 236, 160, 0.75), rgba(255, 236, 160, 0) 70%);
+}
+
+/* rays: a slowly turning conic fan centred on the sun; scene.js tilts the wrapper */
+.sun-tilt {
+  position: absolute;
+  left: var(--sun-x, 96%);
+  top: var(--sun-y, 4%);
+  width: 0;
+  height: 0;
+}
+.sun-rays {
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  left: -550px;
+  top: -550px;
+  will-change: transform;
+  background: repeating-conic-gradient(from 0deg,
+      rgba(255, 255, 255, 0.28) 0deg 3deg,
+      rgba(255, 255, 255, 0) 3deg 13deg);
+  -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.35) 50%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.35) 50%, transparent 100%);
+  animation: rays-turn 120s linear infinite;
+}
+@keyframes rays-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* --- hills --------------------------------------------------------------- */
+.hill {
+  position: absolute;
+  border-radius: 50%;
+}
+.hill-far {
+  left: -20%;
+  width: 85%;
+  top: 30%;
+  height: 40%;
+}
+.hill-mid {
+  right: -25%;
+  width: 90%;
+  top: 33%;
+  height: 40%;
+}
+
+/* --- clouds (existing markup, now drifting) ------------------------------ */
+.top-boiler .sky {
+  background: transparent;
+}
+.top-boiler .sky .cloud-1 {
+  animation: cloud-bob 9s ease-in-out infinite alternate;
+}
+.top-boiler .positioner-cloud-2 .cloud-1 { animation-duration: 12s; animation-delay: -4s; }
+.top-boiler .positioner-cloud-3 .cloud-1 { animation-duration: 10s; animation-delay: -7s; }
+@keyframes cloud-bob {
+  from { transform: translate(-14px, 0); }
+  to { transform: translate(14px, -6px); }
+}
+
+/* --- land ----------------------------------------------------------------- */
+.top-boiler .land {
+  left: -8%;
+  width: 116%;
+  height: 70%;
+  background:
+    radial-gradient(120% 60% at 30% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
+    linear-gradient(180deg, #7cc46a 0%, #5fae57 45%, #4a9a4c 100%);
+  border-radius: 50% 50% 0 0 / 6% 6% 0 0;
+}
+.top-boiler .positioner-pullup-bar {
+  right: 22%;
+}
+
+/* --- pull-up man: always hanging, swings with the pointer ------------------ */
+.pullup-swing {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 3%;
+  will-change: transform;
+}
+
+.top-boiler .person-2 .head-1 {
+  width: 46%;
+  height: 30%;
+  top: 8%;
+  z-index: 2;
+}
+
+/* --- light: beams and floating specks --------------------------------------- */
+.beams i {
+  position: absolute;
+  left: var(--sun-x, 96%);
+  top: var(--sun-y, 4%);
+  width: 18%;
+  height: 170%;
+  margin-left: -9%;
+  transform-origin: 50% 0;
+  background: linear-gradient(90deg, rgba(255, 250, 220, 0), rgba(255, 250, 220, 0.4) 50%, rgba(255, 250, 220, 0));
+  -webkit-mask: linear-gradient(180deg, #000, transparent 80%);
+  mask: linear-gradient(180deg, #000, transparent 80%);
+  animation: beam 9s ease-in-out infinite alternate;
+}
+.beams i:nth-child(1) { transform: rotate(38deg); }
+.beams i:nth-child(2) { transform: rotate(52deg); width: 10%; animation-delay: -3s; }
+.beams i:nth-child(3) { transform: rotate(64deg); width: 24%; animation-delay: -6s; opacity: 0.6; }
+@keyframes beam {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+.specks span {
+  position: absolute;
+  width: var(--sz);
+  height: var(--sz);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf0 0%, rgba(255, 240, 170, 0.8) 40%, rgba(255, 240, 170, 0) 70%);
+  animation: speck var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes speck {
+  from { transform: translate(0, 0); opacity: 0.25; }
+  50% { opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)); opacity: 0.35; }
+}
+
+/* --- leaves (generated by scene.js) ------------------------------------------ */
+.leaf {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--s) * 1px);
+  height: calc(var(--s) * 0.4px);
+  color: var(--c);
+  transform-origin: 0 50%;
+  transform: rotate(var(--r));
+  animation: sway var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+.leaf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.leaf.blur {
+  opacity: 0.92;
+}
+@keyframes sway {
+  from { transform: rotate(calc(var(--r) - var(--amp))); }
+  to { transform: rotate(calc(var(--r) + var(--amp))); }
+}
+
+@media (max-width: 780px) {
+  .sun-core { width: 130px; height: 130px; }
+  .top-boiler .positioner-pullup-bar { right: 14%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-rays, .beams i, .specks span, .leaf, .top-boiler .sky .cloud-1 {
+    animation: none;
+  }
+}
+
+/* ===== 3D pass: light comes from the sun, top right ======================== */
+
+/* --- hills: lit on the sun side, hazier the further away ---------------- */
+.hill-back {
+  left: 10%;
+  width: 110%;
+  top: 27%;
+  height: 34%;
+  background: radial-gradient(70% 90% at 70% 10%, #d9efe4 0%, #b7dcc8 55%, #9ccab5 100%);
+  opacity: 0.85;
+}
+.hill-far {
+  background: radial-gradient(80% 100% at 65% 5%, #c4ebc0 0%, #9fd6a2 45%, #7fbf8a 100%);
+  box-shadow: inset -30px -20px 60px rgba(40, 90, 60, 0.18);
+}
+.hill-mid {
+  background: radial-gradient(80% 100% at 60% 0%, #b4e6a0 0%, #86cc80 45%, #63ad66 100%);
+  box-shadow: inset -40px -30px 70px rgba(30, 80, 40, 0.22);
+}
+
+/* trees on the hills (scene.js places them) */
+.tree {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--s) * 1px);
+  height: calc(var(--s) * 1.5px);
+  transform: translate(-50%, -100%);
+}
+.tree::before { /* trunk */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 14%;
+  height: 45%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #5b3a22, #8a5a35 60%, #a87347);
+}
+.tree::after { /* canopy: a lit sphere */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 66% 28%, #b9ec8f 0%, #5fb555 38%, #2f7f3c 75%, #1f5a2b 100%);
+  box-shadow: -4px 6px 10px rgba(20, 60, 20, 0.25);
+}
+
+/* --- clouds: puffy spheres instead of flat discs ------------------------- */
+.top-boiler .cloud-1,
+.top-boiler .cloud-1 .circle {
+  background: radial-gradient(circle at 60% 25%, #ffffff 0%, #fbfdff 45%, #dfeaf5 100%);
+}
+
+/* --- the floor: mown stripes in perspective; scene.js moves the vanishing point */
+.ground-plane {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 0;
+  bottom: -10%;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: perspective(420px) rotateX(58deg);
+  will-change: transform;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.10) 0 70px,
+      rgba(0, 0, 0, 0.06) 70px 140px),
+    repeating-linear-gradient(0deg,
+      rgba(0, 0, 0, 0.04) 0 2px,
+      transparent 2px 60px);
+  -webkit-mask: linear-gradient(to bottom, transparent 0%, #000 35%);
+  mask: linear-gradient(to bottom, transparent 0%, #000 35%);
+}
+
+/* --- the bar: round steel tubes ------------------------------------------ */
+.top-boiler .pullup-bar .bars {
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #1b1f24 0%, #59626b 30%, #dfe6ec 48%, #6c757e 62%, #22272d 100%);
+  box-shadow: -2px 3px 4px rgba(0, 0, 0, 0.25);
+}
+.top-boiler .pullup-bar .bar-l,
+.top-boiler .pullup-bar .bar-r {
+  z-index: 2;
+}
+
+
+/* --- the stick men: lit tubes and a sphere head ------------------------------ */
+.top-boiler .persons .body,
+.top-boiler .persons .arms::after {
+  border-radius: 99px;
+  background: linear-gradient(90deg, #000 0%, #1e1e1e 45%, #6b6b6b 80%, #2a2a2a 100%);
+}
+.top-boiler .persons .head-1 {
+  border: none !important;
+  border-radius: 50%;
+  background: radial-gradient(circle at 64% 30%, #9a9a9a 0%, #3a3a3a 28%, #111 60%, #000 100%);
+  box-shadow: inset -5px -6px 10px rgba(0, 0, 0, 0.5);
+}
+.top-boiler .person-1 .body-1,
+.top-boiler .person-1 .legs { width: 5px; }
+.top-boiler .person-1 .arms,
+.top-boiler .person-1 .arms::after { width: 4px; }
+.top-boiler .person-2 .body-1,
+.top-boiler .person-2 .legs { width: 10px !important; }
+.top-boiler .person-2 .arms,
+.top-boiler .person-2 .arms::after { width: 5px !important; } /* arms are scaled x2 */
+
+
+/* the walking guy is moved with transform (index.js), from the corner */
+.top-boiler .positioner-person-1 {
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* --- foreground trees: same tree, bigger and darker ------------------------ */
+.tree.near::after {
+  background: radial-gradient(circle at 66% 28%, #a6e07a 0%, #4ea64a 36%, #256b33 72%, #163f20 100%);
+}
+.tree.near::before {
+  width: 12%;
+}
+
+/* --- animals (scene.js spawns one now and then) ------------------------------ */
+.animal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.animal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.animal.bird { width: 46px; height: 23px; }
+.animal.bird svg { animation: flap 0.32s ease-in-out infinite alternate; }
+@keyframes flap { to { transform: scaleY(-0.6); } }
+
+.animal.butterfly { width: 46px; height: 32px; }
+.animal.butterfly .w {
+  transform-box: view-box;
+  transform-origin: 0 0; /* user-space origin = the body (view-box origin is 0,0) */
+  animation: wing-r 0.16s ease-in-out infinite alternate;
+}
+.animal.butterfly .w.l { animation-name: wing-l; }
+@keyframes wing-r { from { transform: scaleX(1); } to { transform: scaleX(0.2); } }
+@keyframes wing-l { from { transform: scaleX(-1); } to { transform: scaleX(-0.2); } }
+
+.animal.rabbit { width: 64px; height: 48px; }
+.animal.rabbit .hop { position: absolute; inset: 0; animation: hop 0.55s cubic-bezier(.3, 0, .7, 1) infinite; }
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-22px) rotate(-6deg); }
+}
+
+/* --- cast shadows (shadow-engine.js) ------------------------------------------
+   A shadow is a live copy of its caster, flattened onto the ground by a matrix
+   from the sun. Here it only gets its look: one soft, see-through dark shape. */
+.cast-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.3;
+}
+/* paint only the parts that draw something; containers stay transparent.
+   (No filters: they would re-render the shadow offscreen on every move.) */
+.cast-shadow .body,
+.cast-shadow .arms::after,
+.cast-shadow .bars,
+.cast-shadow .cast-self::before,
+.cast-shadow .cast-self::after {
+  background: #12361a !important;
+  box-shadow: none !important;
+}
+.cast-shadow svg { /* <use> content can't be restyled: blacken the small svg */
+  filter: brightness(0);
+}
+/* a copied element itself (trees): fill the shadow box instead of re-positioning */
+.cast-shadow > .cast-self {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* --- the walker's shadow, more real -------------------------------------------
+   darkest where it touches the feet, fading towards the head's end, plus a
+   small dark contact patch right under the feet */
+.person-1 > .cast-shadow {
+  opacity: 0.42;
+  -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, #000 100%) 0 0 / 100% 116% no-repeat;
+  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, #000 100%) 0 0 / 100% 116% no-repeat;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}
+.top-boiler .person-1::before {
+  content: "";
+  position: absolute;
+  left: 25%;
+  top: 109%;
+  width: 50%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 45, 20, 0.45), rgba(15, 45, 20, 0));
+  pointer-events: none;
+}
+
+/* faster running loop when he is outside the walkable area (was 1s) */
+.person-1 .arm-r-1.out,
+.person-1 .arm-l-1.out,
+.person-1 .leg-r-1.out,
+.person-1 .leg-l-1.out {
+  animation-duration: 0.45s !important;
+}
+
+/* index.css gives .land z-index: 0, which made it its own stack and locked the
+   pull-up bar inside it, so every tree drew over the bar. Without it the bar,
+   the trees, the guy and the rabbit are all sorted together by depth. */
+.top-boiler .land {
+  z-index: auto;
+}
+
+/* --- running direction (index.js) -------------------------------------------
+   person-1 scales around his feet; .runner inside it mirrors to face the way
+   he runs and leans forward. The face shows where he is looking. */
+.top-boiler .person-1 {
+  transform-origin: 50% 113%;
+}
+.person-1 .runner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 113%;
+  transition: transform 0.12s ease-out;
+}
+.person-1 .face {
+  position: absolute;
+  left: 15%;
+  top: 0;
+  width: 70%;
+  height: 35%;
+  z-index: 2;
+  pointer-events: none;
+}
+.person-1 .face i {
+  position: absolute;
+  top: 36%;
+  width: 11%;
+  height: 15%;
+  border-radius: 50%;
+  background: #fff;
+}
+/* side view (default): one eye towards where he runs */
+.person-1 .face i:first-child { left: 70%; }
+.person-1 .face i:last-child { display: none; }
+/* coming towards us: both eyes */
+.runner[data-view="front"] .face i:first-child { left: 27%; }
+.runner[data-view="front"] .face i:last-child { display: block; left: 60%; }
+/* walking away into the hills: back of the head */
+.runner[data-view="back"] .face { display: none; }
+.cast-shadow .face { display: none; }
+
+/* --- click to jump (index.js) --- */
+.person-1 .runner.jump {
+  animation: jump 0.55s cubic-bezier(0.3, 0, 0.7, 1);
+}
+@keyframes jump {
+  0% { translate: 0 0; }
+  12% { translate: 0 6%; }   /* crouch */
+  50% { translate: 0 -55%; } /* top */
+  88% { translate: 0 0; }
+  94% { translate: 0 4%; }   /* land */
+  100% { translate: 0 0; }
+}
+.person-1 .runner.jump .legs {
+  animation: tuck 0.55s ease-in-out;
+}
+@keyframes tuck {
+  30%, 60% { rotate: 25deg; }
+}
+.cast-shadow .runner.jump,
+.cast-shadow .runner.jump .legs {
+  animation: none;
+}
+.person-1 > .cast-shadow,
+.top-boiler .person-1::before {
+  transition: opacity 0.25s ease;
+}
+.person-1.airborne > .cast-shadow { opacity: 0.22; }
+.top-boiler .person-1.airborne::before { opacity: 0.3; }
+@media (prefers-reduced-motion: reduce) {
+  .person-1 .runner.jump, .person-1 .runner.jump .legs { animation-duration: 0.01s; }
+}
+
+/* the 2021 "Please reload the page" notice: the scene now re-measures itself */
+.top-boiler .resize-alert { display: none !important; }
