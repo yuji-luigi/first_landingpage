@@ -1,2 +1,5 @@
 .env
 node_modules
+.DS_Store
+# workout videos (~460 MB) kept on disk, not in git
+public/image/**/*.mp4
