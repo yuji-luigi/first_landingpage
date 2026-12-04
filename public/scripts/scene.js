@@ -196,8 +196,6 @@
   setTimeout(spawn, 2500);
   window.sceneSpawnAnimal = (kind) => animals[kind]?.(); // handy for testing in the console
 
-  if (reduceMotion) return;
-
   // --- measurements: cached in page coordinates, never read inside a frame ---
   let stageBox = { left: 0, top: 0, width: 1, height: 1 };
   let barCenterX = 0, barStageX = 0, barDepth = 0;
@@ -232,6 +230,10 @@
   });
   addEventListener("resize", measure);
   addEventListener("load", measure);
+
+  // reduced motion: the shadows above are still placed (static), only the
+  // pointer-driven parallax / tilt / swing below is skipped
+  if (reduceMotion) return;
 
   // --- pointer: events only store numbers, the frame does the work ---------
   let tx = 0, ty = 0;           // target, -1..1 relative to the stage
